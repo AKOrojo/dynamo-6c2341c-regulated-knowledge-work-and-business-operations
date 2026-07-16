@@ -1,0 +1,32 @@
+record_id,system,customer_name,address,city,state,zip,tax_id,email,phone,customer_type
+WEALTH-0014,WEALTH,Paul Young,2270 Bayshore Blvd,Tampa,FL,33602,xxx-xx-2211,paul922@icloud.com,,individual
+WEALTH-0027,WEALTH,Delta Tech Solutions L.L.C.,2200 Commerce Parkway,Tampa,FL,33619,59-3771108,,(869) 369-4857,business
+WEALTH-0012,WEALTH,Steven Hall,601 Spruce St,Anchorage,AK,99501,xxx-xx-1188,,,individual
+WEALTH-0007,WEALTH,Elizabeth G Thomas,256 Magnolia St,Jackson,MS,39201,,elizabeth142@outlook.com,(597) 617-2015,individual
+WEALTH-0029,WEALTH,Vermont Maple Co,12 Sugar Hill Road,Stowe,VT,05672,030224408,,(414) 937-7337,business
+WEALTH-0024,WEALTH,Pinnacle Manufacturing LLC,,Pittsburgh,PA,15201,25-1667720,,(738) 352-3389,business
+WEALTH-0026,WEALTH,Delta Tech Solutions Holdings,88 Innovation Way,Seattle,WA,98101,911140027,,(565) 615-4256,business
+WEALTH-0022,WEALTH,Globex Securities & Co.,1 World Trade Center,New York,NY,10007,13-2845528,,,business
+WEALTH-0025,WEALTH,Umbrella Health Systems,,Bethesda,MD,20814,52-1003344,,(944) 980-5475,business
+WEALTH-0018,WEALTH,ACME Pharmacy Division,500 Industrial Pkwy,Chicago,IL,60601,361002891,,(324) 289-8675,business
+WEALTH-0028,WEALTH,Coastal Bank,1 Harbor Plaza,San Diego,CA,92101,953884129,,(363) 988-5079,business
+WEALTH-0030,WEALTH,Cascade Renewable Energy,300 Dam Rd,Spokane,WA,99201,912004410,,,business
+WEALTH-0003,WEALTH,Michael P Miller,617 Cedar Avenue,Boise,ID,83702,,,(496) 915-6140,individual
+WEALTH-0016,WEALTH,George F. Wright,8 Hilltop Rd,Helena,MT,59601,,george923@icloud.com,(295) 209-1952,individual
+WEALTH-0011,WEALTH,S. B. Hall,,Anchorage,AK,99501,,,,individual
+WEALTH-0009,WEALTH,Jennifer L. White,,Lansing,MI,48933,xxx-xx-6670,jennifer708@outlook.com,,individual
+WEALTH-0017,WEALTH,Ruth E. Scott,,Hartford,CT,06103,xxx-xx-8877,ruth564@icloud.com,(406) 961-7034,individual
+WEALTH-0006,WEALTH,William Anderson,12 Harbor View,Portland,ME,04101,xxx-xx-5587,william739@icloud.com,,individual
+WEALTH-0015,WEALTH,H. M. King,510 College Avenue,Boulder,CO,80302,,helen375@yahoo.com,(588) 505-6135,individual
+WEALTH-0001,WEALTH,Sarah J. Williams,55 Lakeshore Drive,Madison,WI,53703,,,,individual
+WEALTH-0004,WEALTH,James E. Moore,,Santa Fe,NM,87501,,,,individual
+WEALTH-0023,WEALTH,Initech Software & Co.,2400 Tech Drive,Austin,TX,78758,74-3012558,,(440) 412-1985,business
+WEALTH-0000,WEALTH,J. Smith,412 Maple St,Austin,TX,78701,xxx-xx-8834,,(647) 866-2190,individual
+WEALTH-0005,WEALTH,James E Moore,78 Sunset Boulevard,Santa Fe,NM,87501,,,,individual
+WEALTH-0008,WEALTH,C. S. Jackson,901 Walnut Street,Des Moines,IA,50309,,,,individual
+WEALTH-0002,WEALTH,David T Brown,9 Elm Court,Burlington,VT,05401,xxx-xx-1190,david774@gmail.com,,individual
+WEALTH-0010,WEALTH,M. C. Robinson,307 Aspen Way,Cheyenne,WY,82001,xxx-xx-1188,margaret17@yahoo.com,,individual
+WEALTH-0013,WEALTH,Betty J Allen,14 Beacon Hill,Boston,MA,02108,,betty768@yahoo.com,(901) 327-7986,individual
+WEALTH-0020,WEALTH,ACME Logistics Inc.,500 Industrial Parkway,Chicago,IL,60601,361002917,,,business
+WEALTH-0019,WEALTH,ACME Pharmacy Division,500 Industrial Parkway,Chicago,IL,60601,361002891,,(822) 531-3977,business
+WEALTH-0021,WEALTH,Globex Holdings Corp,,New York,NY,10007,132845511,,(864) 666-7398,business

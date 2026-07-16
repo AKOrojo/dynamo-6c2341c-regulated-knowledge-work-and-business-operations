@@ -1,0 +1,203 @@
+artifacts = [
+  "/app/output/customer_master.csv",
+  "/app/output/cluster_map.json",
+  "/app/output/parent_subsidiary.json",
+]
+
+[task]
+name = "dynamo/kyc-customer-master"
+description = "Reconcile three legacy customer-record systems into a single deduplicated customer master, with parent/subsidiary legal entities flagged separately."
+
+[metadata]
+category = "regulated_knowledge_work_and_business_operations"
+subcategory = "business_operations"
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+task_objective = ["transform", "analyze"]
+artifact_type = ["dataset_or_tabular_file", "database_or_structured_store"]
+expert_time_estimate_hours = 6
+difficulty_explanation = """
+A regional bank's three legacy systems (deposits, loans, wealth
+management) hold the same customer multiple times under different
+shapes. The data is dirty in the realistic ways: name variations
+(``ACME Corp`` vs ``ACME Corporation`` vs ``A.C.M.E. Corp``),
+address abbreviation drift (``123 Main St`` vs ``123 Main Street``,
+``Ste`` vs ``Suite``), partial SSNs (the last four digits only,
+written as ``xxx-xx-3344``), occasional duplicate records within a
+single system, and a small number of parent / subsidiary legal
+entities that share an address and a name root but carry different
+tax IDs.
+
+The work this asks for is exactly the entity-resolution job a
+banking KYC / Master-Data-Management analyst performs before a
+regulatory exam: identify the unique people and businesses behind
+the noise, and surface related-but-distinct legal entities (parent
+vs subsidiary) as a *separate* signal so the master does not collapse
+a corporate structure into a single record. The trap that makes
+this hard for a frontier model:
+
+  * A naive name-only or address-only fuzzy match over-merges
+    genuinely different legal entities that happen to share most of
+    their name (``Delta Tech Solutions Inc`` in Seattle and
+    ``Delta Tech Solutions LLC`` in Tampa, ``Coastal Bank`` and
+    ``Coastal Bank & Trust`` on the same San Diego plaza, ``Stellar
+    Logistics Corp`` and ``Stellar Logistics Inc`` two streets apart
+    in Memphis) — each pair has a *different* EIN and is a different
+    business.  A second pair — ``John A. Smith`` in Austin, TX and
+    ``John R. Smith`` in Albany, NY — looks the same to a name-only
+    model but is two unrelated individuals.
+  * A naive SSN-last-4 match over-merges unrelated individuals whose
+    records happen to share a four-digit tail.
+  * A multi-signal, *id*-aware resolver has to combine tax_id,
+    address, name, city/state/zip, email, and phone, weight them
+    differently for individuals vs businesses, and undo the
+    transitive-closure chain that lets a tax-id-less record bridge
+    two different tax-id groups.
+
+The data is synthetic but realistic: 30 individuals and 20
+businesses across 3 systems, ~115 source records, 4 deliberate
+parent/subsidiary relationships, and the trap cases named above
+embedded in the data. The task is solvable in a few focused hours
+by a KYC / MDM analyst who already knows the difference between an
+SSN-tail and a full EIN, why ``Corporation`` and ``Inc.`` are the
+same suffix, and why two businesses at the same address with
+different EINs are not the same customer.
+"""
+solution_explanation = """
+The reference solution is a multi-signal entity resolver with three
+stages.
+
+Stage 1 — *pairwise scoring.* Every record is normalized: legal
+suffixes (``Inc``, ``LLC``, ``Corporation``, ``Co``, ``Ltd``, ``LP``,
+with and without a trailing period) are stripped from business names
+and lowercased; addresses have street-type words (``Street``,
+``Avenue``, ``Boulevard``, ...) collapsed to their 3-letter
+abbreviation and lowercased; tax_ids are reduced to digits only and
+classified as *full* (7+ digits, an EIN or full SSN) or *partial*
+(the 4-digit tail of an SSN). The pairwise score combines, in this
+order: (a) a hard tax-id rule — two full tax_ids that match are
+``1.0``; two full tax_ids that disagree are ``-1.0`` (a hard veto,
+because different legal-entity tax IDs mean different entities, full
+stop); (b) a small bonus/penalty for partial-tax-id agreement
+(``xxx-xx-1234`` matches ``xxx-xx-1234`` but not ``xxx-xx-5678``),
+which is *weak* — a coincidence of last-four is not a real match;
+(c) email-match and phone-match bonuses; (d) an address score
+(character-level ``fuzz.ratio`` on the normalized address — WRatio
+is too aggressive and would let ``"77 State St"`` and ``"412 Maple
+Street"`` score > 0.5 on the shared ``st`` token); (e) a name score
+that, for individuals, is the *median* of the four rapidfuzz
+ratios (ratio / token_sort_ratio / token_set_ratio / partial_ratio)
+to resist the token-set trap (``"John Smith"`` vs ``"John R Smith"``
+are different people) and the partial-ratio trap (``"Patricia A
+Wilson"`` vs ``"Patricia A Wilson Jr"`` are the same person); for
+businesses, a single token_set_ratio on the suffix-stripped name;
+(f) a city/state/zip agreement bonus and (for individuals) a
+strong negative if the cities disagree.
+
+Stage 2 — *blocking + connected-components.* The 115 records are
+blocked on (city, state, zip), (tax_id, 4+ digits), (email), (phone),
+and (5-char name prefix). Inside each block, every pair is scored
+and unioned if the score is ≥ 0.60 — a deliberately conservative
+threshold that errs on the side of not collapsing different
+entities. Transitive closure via union-find produces the initial
+cluster map.
+
+Stage 3 — *post-processing to undo transitive chains through
+tax-id-less records.* Without this step, a record with no tax id
+can match two clusters that have different full tax ids and
+silently chain them together (``Vermont Maple Company`` EIN
+03-0224415 ↔ ``Vermont Maple LLC`` [no tax id] ↔ ``Vermont Maple
+Co`` EIN 03-0224408). The fix: (a) lock every full-tax-id group;
+(b) let tax-id-less records merge with each other on the same
+signal basis as before (so ``John Smith`` and ``John A Smith Jr``
+still cluster together); (c) for each tax-id-less record, find its
+*single* best-matching full-tax-id group and union it with that
+group only — preventing the chain.
+
+A canonical record is then chosen for each cluster (the row with
+the most populated fields), and a separate pass over business
+clusters detects parent / subsidiary relationships: same
+city/state/zip, both clusters are businesses, both have non-empty
+tax_ids that disagree, the suffix-stripped name roots share a long
+common substring, and one cluster's name contains a
+*subsidiary hint* (``Pharmacy``, ``Securities``, ``Logistics``,
+``Division``) while the other does not. The output is written to
+``/app/output/`` as three files: ``customer_master.csv``,
+``cluster_map.json``, and ``parent_subsidiary.json``.
+
+A KYC / MDM analyst who already knows the legal-entity semantics of
+EINs, SSN-tails, and corporate-suffix normalization can implement
+this in roughly six focused hours, including the data inspection
+and the trap cases.
+"""
+verification_explanation = """
+The verifier at ``/tests/test_outputs.py`` reads the agent's three
+output files and grades them against the hidden ground truth at
+``/tests/ground_truth.json`` (which is overlaid onto the verifier
+image only at verify time, never in the agent image). Eight atomic
+tests run as one pytest session.
+
+Three tests check *output shape* (cheap, exist for any defensible
+solution):
+
+  * ``test_customer_master_exists_with_schema`` — the master CSV
+    has every required column and ``record_count`` is a positive
+    integer.
+  * ``test_cluster_map_json_covers_every_input_record`` — every
+    source ``record_id`` appears exactly once as a key in the
+    cluster map.
+  * ``test_parent_subsidiary_json_is_a_list_of_dicts`` and
+    ``test_parent_subsidiary_no_self_loops_or_duplicates`` — the
+    relationship list is well-formed.
+
+Two tests check *clustering quality*:
+
+  * ``test_cluster_pairwise_f1_meets_threshold`` — pairwise
+    precision and recall of the agent's cluster map against the
+    ground truth, harmonic-mean F1 ≥ 0.85. The reference solution
+    scores ≈ 0.97. 0.85 is the band that admits a competent
+    multi-signal resolver and rules out a naive name-only or
+    single-signal approach (which lands in the 0.5–0.7 band).
+  * ``test_cluster_count_is_close_to_truth`` — number of clusters
+    within ±20% of the true count. Guards against degenerate
+    solutions (everything-in-one-cluster or one-record-per-cluster).
+  * ``test_no_cluster_is_a_superset_of_the_truth`` — no agent
+    cluster contains records from more than two true customers
+    (the loose bound accommodates borderline-ambiguous ground-truth
+    pairs).
+
+One test checks *relationship quality*:
+
+  * ``test_parent_subsidiary_f1_meets_threshold`` — F1 of the
+    parent / subsidiary output (after mapping agent customer_ids
+    to ground-truth customer_ids via record-overlap majority vote)
+    is ≥ 0.50. The reference solution scores 1.0; a no-op agent
+    scores 0.0.
+
+The pairwise F1 threshold of 0.85 was calibrated against the
+reference solution (which scores ≈ 0.97) and against a deliberately
+weak baseline (a name-only ``fuzz.token_set_ratio`` clusterer on
+the suffix-stripped name, which scores ≈ 0.55) — the band between
+them is where a sound, multi-signal resolver that handles the
+tax-id semantics lives, and where the trap cases (different
+tax_ids with similar names, two unrelated ``John Smith``s, last-4
+SSN collisions) cause naive approaches to fail. The 0.50
+parent/subsidiary threshold is similarly calibrated: a solver that
+performs the cluster step but skips the relationship step scores
+0.0 here, while the reference scores 1.0.
+"""
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 1200.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []

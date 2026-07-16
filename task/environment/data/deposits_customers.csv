@@ -1,0 +1,33 @@
+record_id,system,customer_name,address,city,state,zip,tax_id,email,phone,customer_type
+DEP-0014,DEP,Karen L. Lewis Jr.,4150 Peach Tree St,Atlanta,GA,30303,,karen486@outlook.com,,individual
+DEP-0017,DEP,George F. Wright,8 Hilltop Road,Helena,MT,59601,,,,individual
+DEP-0019,DEP,ACME Pharmacy Division,500 Industrial Parkway,Chicago,IL,60601,361002891,,(318) 508-5166,business
+DEP-0012,DEP,D. Rodriguez,,Tucson,AZ,85701,xxx-xx-2263,dorothy747@outlook.com,(347) 864-9132,individual
+DEP-0030,DEP,Cascade Renewable Energy,300 Dam Rd,Spokane,WA,99201,91-2004410,,(958) 233-4724,business
+DEP-0006,DEP,P. A. Wilson,1430 Birch Lane,Topeka,KS,66603,,,(299) 433-4021,individual
+DEP-0016,DEP,Nancy J Walker,93 Lake Dr,Reno,NV,89501,,,(625) 945-4570,individual
+DEP-0009,DEP,S. Martin,1880 Highland Parkway,Olympia,WA,98501,,,,individual
+DEP-0002,DEP,Sarah J Williams,55 Lakeshore Drive,Madison,WI,53703,,sarah92@yahoo.com,(707) 354-3338,individual
+DEP-0013,DEP,John R Smith,77 State Street,Albany,NY,12207,,john853@outlook.com,,individual
+DEP-0004,DEP,L. K. Davis,2240 Oak Ridge Pkwy,Raleigh,NC,27601,,,,individual
+DEP-0026,DEP,Stellar Logistics Incorporated,7400 Trade Center Dr,Memphis,TN,38103,,,(672) 945-1087,business
+DEP-0015,DEP,Mark D. Lee,2115 Mountain View,Denver,CO,80202,xxx-xx-4490,,(775) 818-8979,individual
+DEP-0023,DEP,Umbrella Health Pharmacy,300 Research Boulevard,Bethesda,MD,20814,,,(270) 737-4713,business
+DEP-0005,DEP,Michael P. Miller,617 Cedar Ave,Boise,ID,83702,,,(737) 473-3834,individual
+DEP-0025,DEP,Northern Trust Advisors,,Concord,NH,03301,02-0448821,,(681) 838-3396,business
+DEP-0000,DEP,Maria Garcia,,Albuquerque,NM,87101,,,,individual
+DEP-0031,DEP,Cascade Renewable Energy,300 Dam Road,Spokane,WA,99201,91-2004410,,,business
+DEP-0011,DEP,Charles F Clark,120 Forest Edge Road,Bismarck,ND,58501,,charles347@outlook.com,(426) 900-8011,individual
+DEP-0007,DEP,B. N. Taylor,,Charleston,WV,25301,,,,individual
+DEP-0020,DEP,ACME Pharmacy Division,,Chicago,IL,60601,,,(665) 946-4847,business
+DEP-0021,DEP,Pinnacle Manufacturing Limited,,Pittsburgh,PA,15201,25-1667720,,(428) 807-3542,business
+DEP-0003,DEP,David T Brown,9 Elm Court,Burlington,VT,05401,xxx-xx-1190,david58@outlook.com,,individual
+DEP-0029,DEP,Aurora Capital Partners LP,1 Letterman Dr,San Francisco,CA,94129,,,(795) 794-1629,business
+DEP-0028,DEP,Vermont Maple Limited,12 Sugar Hill Rd,Stowe,VT,05672,030224415,,(654) 645-1221,business
+DEP-0018,DEP,ACME Incorporated,500 Industrial Pkwy,Chicago,IL,60601,361002884,,(582) 244-8643,business
+DEP-0024,DEP,Coastal Bank & Trust,1 Harbor Plaza,San Diego,CA,92101,953884136,,,business
+DEP-0010,DEP,Joseph K. Thompson Jr.,55 Bayview Terrace,Annapolis,MD,21401,,,(982) 875-4091,individual
+DEP-0008,DEP,Daniel R. Harris Jr.,44 Riverside Dr,Burlington,VT,05401,xxx-xx-1144,,,individual
+DEP-0022,DEP,Umbrella Health Systems,,Bethesda,MD,20814,52-1003344,,(283) 758-5201,business
+DEP-0027,DEP,Stellar Logistics Inc.,8800 Trade Center Dr,Memphis,TN,38103,62-1234574,,(437) 939-7609,business
+DEP-0001,DEP,Robert L Johnson,1207 Pine Hollow Road,Pittsburgh,PA,15222,182-66-5512,,,individual

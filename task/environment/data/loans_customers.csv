@@ -1,0 +1,53 @@
+record_id,system,customer_name,address,city,state,zip,tax_id,email,phone,customer_type
+LOAN-0050,LOAN,Aurora Capital Partners LLC,1 Letterman Drive,San Francisco,CA,94129,943225500,,(464) 847-4753,business
+LOAN-0027,LOAN,P. A. Young,2270 Bayshore Boulevard,Tampa,FL,33602,,paul176@outlook.com,(601) 442-6991,individual
+LOAN-0025,LOAN,Steven B Hall,601 Spruce Street,Anchorage,AK,99501,,,(942) 803-2732,individual
+LOAN-0029,LOAN,George F. Wright,8 Hilltop Road,Helena,MT,59601,,,,individual
+LOAN-0016,LOAN,Susan M Martin,1880 Highland Pkwy,Olympia,WA,98501,xxx-xx-3309,susan77@outlook.com,,individual
+LOAN-0015,LOAN,J. L. White,1755 Sycamore Avenue,Lansing,MI,48933,xxx-xx-6670,jennifer139@icloud.com,,individual
+LOAN-0013,LOAN,Elizabeth G Thomas,256 Magnolia Street,Jackson,MS,39201,,,,individual
+LOAN-0006,LOAN,Linda K Davis,2240 Oak Ridge Parkway,Raleigh,NC,27601,,,,individual
+LOAN-0018,LOAN,Joseph K Thompson,55 Bayview Terrace,Annapolis,MD,21401,,joseph57@yahoo.com,,individual
+LOAN-0008,LOAN,Patricia A. Wilson,1430 Birch Lane,Topeka,KS,66603,,patricia416@outlook.com,,individual
+LOAN-0036,LOAN,Globex Securities Corp,1 World Trade Center,New York,NY,10007,132845528,,(499) 696-2427,business
+LOAN-0022,LOAN,K. L. Lewis,4150 Peach Tree Street,Atlanta,GA,30303,,,,individual
+LOAN-0044,LOAN,Coastal Bank,1 Harbor Plaza,San Diego,CA,92101,953884129,,(323) 598-1851,business
+LOAN-0012,LOAN,W. H. Anderson,,Portland,ME,04101,,,(421) 329-9407,individual
+LOAN-0049,LOAN,Vermont Maple Corp,12 Sugar Hill Road,Stowe,VT,05672,03-0224415,,,business
+LOAN-0030,LOAN,Ruth E. Scott,1820 Greenway,Hartford,CT,06103,,,(898) 831-6729,individual
+LOAN-0003,LOAN,S. Williams,55 Lakeshore Dr,Madison,WI,53703,xxx-xx-4477,,,individual
+LOAN-0026,LOAN,Betty J. Allen,14 Beacon Hill,Boston,MA,02108,,betty115@yahoo.com,(379) 246-6518,individual
+LOAN-0043,LOAN,Delta Tech Solutions Inc.,2200 Commerce Pkwy,Tampa,FL,33619,593771108,,,business
+LOAN-0035,LOAN,Globex Holdings LLC,1 World Trade Center,New York,NY,10007,13-2845511,,(645) 443-8930,business
+LOAN-0047,LOAN,Stellar Logistics Incorporated,,Memphis,TN,38103,621234567,,,business
+LOAN-0037,LOAN,Initech Software Incorporated,2400 Tech Drive,Austin,TX,78758,74-3012558,,(700) 387-7959,business
+LOAN-0007,LOAN,Michael P Miller,,Boise,ID,83702,,michael449@gmail.com,(324) 765-8585,individual
+LOAN-0001,LOAN,Maria E Garcia,88 Rio Grande Boulevard,Albuquerque,NM,87101,,,(774) 555-5110,individual
+LOAN-0000,LOAN,John Smith,412 Maple Street,Austin,TX,78701,xxx-xx-8834,,(578) 987-6551,individual
+LOAN-0048,LOAN,Vermont Maple Incorporated,12 Sugar Hill Road,Stowe,VT,05672,03-0224408,,(229) 630-2212,business
+LOAN-0045,LOAN,Coastal Bank & Trust,1 Harbor Plaza,San Diego,CA,92101,953884136,,(527) 912-5761,business
+LOAN-0041,LOAN,Delta Tech Solutions Holdings,88 Innovation Way,Seattle,WA,98101,911140027,,(676) 370-3816,business
+LOAN-0023,LOAN,Karen Lewis,4150 Peach Tree Street,Atlanta,GA,30303,,,,individual
+LOAN-0033,LOAN,ACME Pharmacy Division,500 Industrial Parkway,Chicago,IL,60601,36-1002891,,,business
+LOAN-0009,LOAN,Patricia Wilson,1430 Birch Ln,Topeka,KS,66603,,patricia601@icloud.com,(577) 802-6848,individual
+LOAN-0020,LOAN,Charles Clark,,Bismarck,ND,58501,,charles781@icloud.com,,individual
+LOAN-0031,LOAN,ACME Holdings,500 Industrial Parkway,Chicago,IL,60601,36-1002884,,,business
+LOAN-0039,LOAN,Pinnacle Manufacturing LLC,55 Foundry Road,Pittsburgh,PA,15201,,,(683) 322-6522,business
+LOAN-0028,LOAN,Helen King,510 College Ave,Boulder,CO,80302,,,,individual
+LOAN-0046,LOAN,Northern Trust Advisors,50 Capital Sq,Concord,NH,03301,02-0448821,,(669) 247-7673,business
+LOAN-0017,LOAN,Susan Martin,,Olympia,WA,98501,xxx-xx-3309,,,individual
+LOAN-0002,LOAN,Robert L. Johnson,1207 Pine Hollow Road,Pittsburgh,PA,15222,,,(935) 993-2292,individual
+LOAN-0034,LOAN,ACME Logistics Limited,500 Industrial Parkway,Chicago,IL,60601,36-1002917,,(932) 357-2211,business
+LOAN-0038,LOAN,Pinnacle Manufacturing Inc,55 Foundry Road,Pittsburgh,PA,15201,251667720,,,business
+LOAN-0042,LOAN,Delta Tech Solutions Inc,2200 Commerce Parkway,Tampa,FL,33619,59-3771108,,(692) 430-6506,business
+LOAN-0005,LOAN,D. T. Brown,,Burlington,VT,05401,,,(274) 389-5959,individual
+LOAN-0011,LOAN,Barbara N. Taylor Jr.,3610 Hillcrest Rd,Charleston,WV,25301,,,(223) 602-3155,individual
+LOAN-0014,LOAN,C. S. Jackson,901 Walnut Street,Des Moines,IA,50309,xxx-xx-9022,christopher397@yahoo.com,(970) 557-5349,individual
+LOAN-0040,LOAN,Umbrella Health Systems,300 Research Boulevard,Bethesda,MD,20814,521003344,,(433) 281-4756,business
+LOAN-0051,LOAN,Cascade Renewable Energy,300 Dam Rd,Spokane,WA,99201,912004410,,(983) 613-9440,business
+LOAN-0021,LOAN,Charles F. Clark,120 Forest Edge Road,Bismarck,ND,58501,xxx-xx-4477,,(870) 557-3323,individual
+LOAN-0004,LOAN,Sarah J. Williams Jr.,,Madison,WI,53703,xxx-xx-4477,,,individual
+LOAN-0019,LOAN,M. Robinson,307 Aspen Way,Cheyenne,WY,82001,,,(598) 381-1322,individual
+LOAN-0032,LOAN,ACME & Co.,500 Industrial Pkwy,Chicago,IL,60601,361002884,,(422) 513-1413,business
+LOAN-0024,LOAN,N. J. Walker,93 Lake Dr,Reno,NV,89501,xxx-xx-6622,,(680) 644-7998,individual
+LOAN-0010,LOAN,J. E. Moore,,Santa Fe,NM,87501,,,(687) 790-7372,individual
